@@ -146,9 +146,14 @@ cap at hire time. This command never loads the keypair, hires or signs.
 
 If short, you can deposit native Solana USDC directly. Append `--bitpont` to
 print optional swap and bridge links only on a confirmed shortfall. No wallet
-address, amount or job data goes into the links. Bitpont can earn fees. Review
-the quote and receiving network in a separate wallet you control, then transfer
-the USDC to the Buyer yourself and repeat the check.
+address, amount or job data goes into the links. Bitpont can earn fees. The
+optional routes cover SOL or USDT swaps on Solana and native USDC bridges from
+Base, Arbitrum, Ethereum, Polygon, Optimism and Avalanche C-Chain to native
+Solana USDC. Do not select bridged USDC.e. These links do not certify live route
+availability: review a fresh executable quote, minimum received, total fees,
+source gas and the receiving network in a separate wallet you control. Transfer
+the USDC to the Buyer yourself and repeat the check. Direct funding remains an
+option; the command never initiates or retries a payment.
 
 ## Buyer review
 

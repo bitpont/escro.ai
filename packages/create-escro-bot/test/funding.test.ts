@@ -71,12 +71,20 @@ describe("Buyer funding check", () => {
     const optIn = await fundingReport(args, job, rpc);
     expect(optIn.slice(0, direct.length)).toEqual(direct);
     expect(optIn.join(" ")).toContain("Bitpont may earn fees");
+    expect(optIn.join(" ")).toContain("fresh executable quote");
+    expect(optIn.join(" ")).toContain("not USDC.e");
+    expect(optIn.join(" ")).toContain("source gas: AVAX");
+    expect(optIn.join(" ")).toContain("source gas: POL");
     expect(optIn.join(" ")).not.toContain(address);
     expect(optIn.flatMap((line) => line.match(/https:\/\/\S+/g) ?? [])).toEqual([
       "https://www.bitpont.com/swap/sol/usdc/#swap-workspace",
       "https://www.bitpont.com/swap/usdt/usdc/#swap-workspace",
       "https://www.bitpont.com/bridge/base/usdc/solana/usdc/#bridgeTicket",
       "https://www.bitpont.com/bridge/arbitrum/usdc/solana/usdc/#bridgeTicket",
+      "https://www.bitpont.com/bridge/ethereum/usdc/solana/usdc/#bridgeTicket",
+      "https://www.bitpont.com/bridge/polygon/usdc/solana/usdc/#bridgeTicket",
+      "https://www.bitpont.com/bridge/optimism/usdc/solana/usdc/#bridgeTicket",
+      "https://www.bitpont.com/bridge/avalanche/usdc/solana/usdc/#bridgeTicket",
     ]);
   });
 

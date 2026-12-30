@@ -27,8 +27,12 @@ const tokenData = z.object({
 const routes = [
   "Swap SOL to USDC on Solana https://www.bitpont.com/swap/sol/usdc/#swap-workspace",
   "Swap USDT to USDC on Solana https://www.bitpont.com/swap/usdt/usdc/#swap-workspace",
-  "Bridge USDC from Base https://www.bitpont.com/bridge/base/usdc/solana/usdc/#bridgeTicket",
-  "Bridge USDC from Arbitrum https://www.bitpont.com/bridge/arbitrum/usdc/solana/usdc/#bridgeTicket",
+  "Bridge native USDC from Base (source gas: ETH) https://www.bitpont.com/bridge/base/usdc/solana/usdc/#bridgeTicket",
+  "Bridge native USDC from Arbitrum (source gas: ETH) https://www.bitpont.com/bridge/arbitrum/usdc/solana/usdc/#bridgeTicket",
+  "Bridge native USDC from Ethereum (source gas: ETH) https://www.bitpont.com/bridge/ethereum/usdc/solana/usdc/#bridgeTicket",
+  "Bridge native USDC from Polygon (source gas: POL) https://www.bitpont.com/bridge/polygon/usdc/solana/usdc/#bridgeTicket",
+  "Bridge native USDC from Optimism (source gas: ETH) https://www.bitpont.com/bridge/optimism/usdc/solana/usdc/#bridgeTicket",
+  "Bridge native USDC from Avalanche C-Chain (source gas: AVAX) https://www.bitpont.com/bridge/avalanche/usdc/solana/usdc/#bridgeTicket",
 ];
 
 export async function fundingReport(
@@ -88,8 +92,9 @@ export async function fundingReport(
   ];
   if (option === "--bitpont") {
     lines.push(
-      "Optional Bitpont routes. Bitpont may earn fees. Review fees, minimum received and the Solana recipient.",
-      "Use a separate wallet you control. Transfer the resulting USDC to the Buyer yourself and recheck.",
+      "Optional Bitpont routes to check. Bitpont may earn fees. Availability and costs can change.",
+      "Use native USDC (not USDC.e) for bridge sources. Confirm native Solana USDC as output and a fresh executable quote with minimum received sufficient for your gap and fees. Allow source gas and extra network charges.",
+      "Review wallet approvals and the Solana recipient in a separate wallet you control. Transfer the resulting USDC to the Buyer yourself and recheck.",
       ...routes,
     );
   }
