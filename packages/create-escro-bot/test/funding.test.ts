@@ -75,6 +75,7 @@ describe("Buyer funding check", () => {
     expect(optIn.join(" ")).toContain("not USDC.e");
     expect(optIn.join(" ")).toContain("source gas: AVAX");
     expect(optIn.join(" ")).toContain("source gas: POL");
+    expect(optIn.join(" ")).toContain("Binance Bridged USDC from BNB Smart Chain (source gas: BNB)");
     expect(optIn.join(" ")).not.toContain(address);
     expect(optIn.flatMap((line) => line.match(/https:\/\/\S+/g) ?? [])).toEqual([
       "https://www.bitpont.com/swap/sol/usdc/#swap-workspace",
@@ -85,6 +86,8 @@ describe("Buyer funding check", () => {
       "https://www.bitpont.com/bridge/polygon/usdc/solana/usdc/#bridgeTicket",
       "https://www.bitpont.com/bridge/optimism/usdc/solana/usdc/#bridgeTicket",
       "https://www.bitpont.com/bridge/avalanche/usdc/solana/usdc/#bridgeTicket",
+      "https://www.bitpont.com/bridge/evm-56/bnb/solana/usdc/#bridgeTicket",
+      "https://www.bitpont.com/bridge/evm-56/usdc/solana/usdc/#bridgeTicket",
     ]);
   });
 

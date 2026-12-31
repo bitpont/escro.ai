@@ -149,7 +149,9 @@ print optional swap and bridge links only on a confirmed shortfall. No wallet
 address, amount or job data goes into the links. Bitpont can earn fees. The
 optional routes cover SOL or USDT swaps on Solana and native USDC bridges from
 Base, Arbitrum, Ethereum, Polygon, Optimism and Avalanche C-Chain to native
-Solana USDC. Do not select bridged USDC.e. These links do not certify live route
+Solana USDC. From BNB Smart Chain, use BNB or Binance Bridged USDC and keep
+BNB for gas. Binance Bridged USDC is a separate token with additional bridge
+risk. Do not select USDC.e. These links do not certify live route
 availability: review a fresh executable quote, minimum received, total fees,
 source gas and the receiving network in a separate wallet you control. Transfer
 the USDC to the Buyer yourself and repeat the check. Direct funding remains an

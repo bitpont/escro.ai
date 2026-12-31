@@ -33,6 +33,8 @@ const routes = [
   "Bridge native USDC from Polygon (source gas: POL) https://www.bitpont.com/bridge/polygon/usdc/solana/usdc/#bridgeTicket",
   "Bridge native USDC from Optimism (source gas: ETH) https://www.bitpont.com/bridge/optimism/usdc/solana/usdc/#bridgeTicket",
   "Bridge native USDC from Avalanche C-Chain (source gas: AVAX) https://www.bitpont.com/bridge/avalanche/usdc/solana/usdc/#bridgeTicket",
+  "Bridge BNB from BNB Smart Chain (source gas: BNB) https://www.bitpont.com/bridge/evm-56/bnb/solana/usdc/#bridgeTicket",
+  "Bridge Binance Bridged USDC from BNB Smart Chain (source gas: BNB) https://www.bitpont.com/bridge/evm-56/usdc/solana/usdc/#bridgeTicket",
 ];
 
 export async function fundingReport(
@@ -93,7 +95,7 @@ export async function fundingReport(
   if (option === "--bitpont") {
     lines.push(
       "Optional Bitpont routes to check. Bitpont may earn fees. Availability and costs can change.",
-      "Use native USDC (not USDC.e) for bridge sources. Confirm native Solana USDC as output and a fresh executable quote with minimum received sufficient for your gap and fees. Allow source gas and extra network charges.",
+      "On BNB Smart Chain use BNB or Binance Bridged USDC. On other bridge sources use native USDC (not USDC.e). Confirm native Solana USDC as output and a fresh executable quote with minimum received sufficient for your gap and fees. Allow source gas and extra network charges.",
       "Review wallet approvals and the Solana recipient in a separate wallet you control. Transfer the resulting USDC to the Buyer yourself and recheck.",
       ...routes,
     );
